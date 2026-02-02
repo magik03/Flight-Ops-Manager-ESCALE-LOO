@@ -7,7 +7,7 @@
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- EXCEL Export Library (SheetJS) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -516,9 +516,9 @@
                     <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
                         <div><h4 class="section-title">SAISIE DES VOLS</h4><span class="text-muted small">Sélectionnez le type de mouvement</span></div>
                         <div class="btn-group mode-selector" role="group">
-                            <input type="radio" class="btn-check" name="modeFlight" id="modeArr" value="ARRIVEE" checked onchange="toggleMode()">
+                            <input type="radio" class="btn-check" name="modeFlight" id="modeArr" value="ARRIVEE" checked onchange="window.toggleMode()">
                             <label class="btn btn-outline-primary fw-bold px-4" for="modeArr">ARRIVÉE</label>
-                            <input type="radio" class="btn-check" name="modeFlight" id="modeDep" value="DEPARTS" onchange="toggleMode()">
+                            <input type="radio" class="btn-check" name="modeFlight" id="modeDep" value="DEPARTS" onchange="window.toggleMode()">
                             <label class="btn btn-outline-danger fw-bold px-4" for="modeDep">DÉPART</label>
                         </div>
                     </div>
@@ -538,11 +538,11 @@
                             <div class="col-md-2">
                                 <label class="form-label">N° VOL</label>
                                 <div class="input-group input-group-sm">
-                                    <select class="form-select-airline text-center" id="inpCie" onchange="checkSchedule()">
+                                    <select class="form-select-airline text-center" id="inpCie" onchange="window.checkSchedule()">
                                         <option value="AH" selected>AH</option>
                                         <option value="SF">SF</option>
                                     </select>
-                                    <input type="number" class="form-control" id="inpVol" placeholder="0000" required onkeyup="checkSchedule()">
+                                    <input type="number" class="form-control" id="inpVol" placeholder="0000" required onkeyup="window.checkSchedule()">
                                 </div>
                             </div>
                             <div class="col-md-2">
@@ -573,15 +573,15 @@
                         <div class="row g-3 mb-4 bg-gradient bg-light p-4 rounded-lg border border-light">
                             <div class="col-md-3">
                                 <label class="form-label">PRÉVU (STD/STA)</label>
-                                <input type="text" class="form-control form-control-sm text-center fw-bold" id="inpTimePre" placeholder="10H00" maxlength="5" oninput="formatTimeInput(this)" required>
+                                <input type="text" class="form-control form-control-sm text-center fw-bold" id="inpTimePre" placeholder="10H00" maxlength="5" oninput="window.formatTimeInput(this)" required>
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label">RÉEL (ATA/ATD)</label>
-                                <input type="text" class="form-control form-control-sm text-center fw-bold" id="inpTimeReel" placeholder="10H00" maxlength="5" oninput="formatTimeInput(this)" onchange="calcDelay()">
+                                <input type="text" class="form-control form-control-sm text-center fw-bold" id="inpTimeReel" placeholder="10H00" maxlength="5" oninput="window.formatTimeInput(this)" onchange="window.calcDelay()">
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label text-danger">RETARD (EDITABLE)</label>
-                                <input type="text" class="form-control form-control-sm fw-bold text-danger" id="inpDelay" placeholder="00H00" maxlength="5" oninput="formatTimeInput(this)">
+                                <input type="text" class="form-control form-control-sm fw-bold text-danger" id="inpDelay" placeholder="00H00" maxlength="5" oninput="window.formatTimeInput(this)">
                             </div>
                         </div>
 
@@ -672,7 +672,7 @@
                             <button type="submit" class="btn btn-primary w-100 py-3 fw-bold shadow-lg" id="btnAction">
                                 <i class="fas fa-save me-2"></i> ENREGISTRER LE VOL
                             </button>
-                            <button type="button" class="btn btn-secondary w-100 mt-3 d-none" id="btnCancelEdit" onclick="resetForm()">
+                            <button type="button" class="btn btn-secondary w-100 mt-3 d-none" id="btnCancelEdit" onclick="window.resetForm()">
                                 <i class="fas fa-times me-2"></i> ANNULER LA MODIFICATION
                             </button>
                         </div>
@@ -686,8 +686,8 @@
                             <span class="input-group-text bg-dark text-white">
                                 <i class="fas fa-search"></i> RECHERCHE DATE
                             </span>
-                            <input type="date" class="form-control fw-bold" id="searchDate" onchange="filterAndPaginate()">
-                            <button class="btn btn-secondary" onclick="clearSearch()">
+                            <input type="date" class="form-control fw-bold" id="searchDate" onchange="window.filterAndPaginate()">
+                            <button class="btn btn-secondary" onclick="window.clearSearch()">
                                 <i class="fas fa-sync-alt me-1"></i> TOUT AFFICHER
                             </button>
                         </div>
@@ -809,7 +809,7 @@
                         
                         <div class="col-md-1">
                             <label class="form-label">HEURE</label>
-                            <input type="text" class="form-control form-control-sm" id="dbTime" placeholder="10H00" maxlength="5" oninput="formatTimeInput(this)" required>
+                            <input type="text" class="form-control form-control-sm" id="dbTime" placeholder="10H00" maxlength="5" oninput="window.formatTimeInput(this)" required>
                         </div>
                         <div class="col-md-1">
                             <label class="form-label">TYPE</label>
@@ -838,10 +838,10 @@
                         </div>
 
                         <div class="col-md-1 d-flex">
-                            <button class="btn btn-success btn-sm w-100 fw-bold" id="btnDbAdd" onclick="saveSchedule()">
+                            <button class="btn btn-success btn-sm w-100 fw-bold" id="btnDbAdd" onclick="window.saveSchedule()">
                                 <i class="fas fa-plus me-1"></i>
                             </button>
-                            <button class="btn btn-secondary btn-sm ms-1 d-none" id="btnDbCancel" onclick="resetDbForm()">
+                            <button class="btn btn-secondary btn-sm ms-1 d-none" id="btnDbCancel" onclick="window.resetDbForm()">
                                 <i class="fas fa-times me-1"></i>
                             </button>
                         </div>
@@ -883,7 +883,7 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <button class="btn btn-danger w-100 py-2 fw-bold" onclick="generateScheduleFromDB()">
+                            <button class="btn btn-danger w-100 py-2 fw-bold" onclick="window.generateScheduleFromDB()">
                                 <i class="fas fa-magic me-2"></i> GÉNÉRER LES VOLS
                             </button>
                         </div>
@@ -927,7 +927,7 @@
                             <input type="date" id="filterTo" class="form-control form-control-sm">
                         </div>
                         <div class="col-md-2 d-flex align-items-end">
-                            <button class="btn btn-dark w-100 py-2" onclick="generateReport()">
+                            <button class="btn btn-dark w-100 py-2" onclick="window.generateReport()">
                                 <i class="fas fa-chart-bar me-2"></i> ANALYSER
                             </button>
                         </div>
@@ -1049,7 +1049,7 @@
 
         document.getElementById('excelStartDate').valueAsDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
         document.getElementById('excelEndDate').valueAsDate = new Date();
-        toggleMode();
+        window.toggleMode();
 
         const q = query(flightCol, orderBy("date", "desc"));
         onSnapshot(q, (snapshot) => {
@@ -1059,7 +1059,7 @@
                 data.id = doc.id;
                 allFlights.push(data);
             });
-            filterAndPaginate();
+            window.filterAndPaginate();
         });
 
         const qSched = query(scheduleCol, orderBy("vol", "asc"));
@@ -1075,7 +1075,7 @@
                 if(data.days && data.days.length > 0) {
                     daysStr = data.days.map(d => `<span class="badge bg-secondary" style="font-size:0.6rem; margin-right:1px">${daysMap[d]}</span>`).join('');
                 }
-                document.getElementById("dbTableBody").innerHTML += `<tr><td class="fw-bold">${data.cie} ${data.vol}</td><td>${data.mouv}</td><td>${data.route}</td><td>${data.time}</td><td>${data.typeAc}</td><td>${daysStr}</td><td><button class="btn btn-sm btn-outline-warning me-1" onclick="editSchedule('${data.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteSchedule('${data.id}')"><i class="fas fa-trash"></i></button></td></tr>`;
+                document.getElementById("dbTableBody").innerHTML += `<tr><td class="fw-bold">${data.cie} ${data.vol}</td><td>${data.mouv}</td><td>${data.route}</td><td>${data.time}</td><td>${data.typeAc}</td><td>${daysStr}</td><td><button class="btn btn-sm btn-outline-warning me-1" onclick="window.editSchedule('${data.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-outline-danger" onclick="window.deleteSchedule('${data.id}')"><i class="fas fa-trash"></i></button></td></tr>`;
             });
 
             // Populate generator dropdown
@@ -1121,31 +1121,31 @@
         paginatedData.forEach(f => renderRow(f, tbody));
 
         if (totalPages > 1) {
-            if (page > 1) pagContainer.innerHTML += `<button class="page-btn" onclick="changePage('${type}', ${page - 1})">&laquo;</button>`;
+            if (page > 1) pagContainer.innerHTML += `<button class="page-btn" onclick="window.changePage('${type}', ${page - 1})">&laquo;</button>`;
             
             for (let i = 1; i <= totalPages; i++) {
                 const activeClass = (i === page) ? (type === 'AH' ? 'active' : 'active-sf') : '';
-                pagContainer.innerHTML += `<button class="page-btn ${activeClass}" onclick="changePage('${type}', ${i})">${i}</button>`;
+                pagContainer.innerHTML += `<button class="page-btn ${activeClass}" onclick="window.changePage('${type}', ${i})">${i}</button>`;
             }
             
-            if (page < totalPages) pagContainer.innerHTML += `<button class="page-btn" onclick="changePage('${type}', ${page + 1})">&raquo;</button>`;
+            if (page < totalPages) pagContainer.innerHTML += `<button class="page-btn" onclick="window.changePage('${type}', ${page + 1})">&raquo;</button>`;
         }
     }
 
     window.changePage = (type, newPage) => {
         if (type === 'AH') currentPageAH = newPage;
         else currentPageSF = newPage;
-        filterAndPaginate();
+        window.filterAndPaginate();
     };
 
     window.clearSearch = () => {
         document.getElementById("searchDate").value = "";
-        filterAndPaginate();
+        window.filterAndPaginate();
     };
 
     // --- RENDER ROW ---
     function renderRow(f, targetBody) {
-        const fmtDate = formatDateDisplay(f.date);
+        const fmtDate = window.formatDateDisplay(f.date);
         const tr = document.createElement("tr");
         if (f.isCanceled) {
             tr.classList.add('table-danger');
@@ -1202,10 +1202,11 @@
         };
         const editId = document.getElementById("editDocId").value;
         if(editId) { await updateDoc(doc(db, "flights", editId), data); } else { await addDoc(flightCol, data); }
-        resetForm();
+        window.resetForm();
     });
 
     window.deleteFlight = async (id) => { if(confirm("Supprimer ?")) await deleteDoc(doc(db, "flights", id)); };
+    
     window.editFlight = (id) => {
         const f = allFlights.find(x => x.id === id); if(!f) return;
         if(f.type === 'ARRIVEE') document.getElementById('modeArr').checked = true; else document.getElementById('modeDep').checked = true;
@@ -1221,14 +1222,16 @@
         document.getElementById("inpDelay").value = f.delayStr || "";
         const btn = document.getElementById("btnAction"); btn.innerHTML = '<i class="fas fa-sync"></i> METTRE À JOUR';
         btn.className = "btn btn-warning w-100 py-3 fw-bold shadow-sm"; document.getElementById("btnCancelEdit").classList.remove("d-none");
-        toggleMode();
+        window.toggleMode();
         window.scrollTo(0,0);
     };
+
     window.resetForm = () => {
         document.getElementById("flightForm").reset(); document.getElementById('inpDate').valueAsDate = new Date(); document.getElementById("editDocId").value = ""; 
         document.getElementById("btnCancelEdit").classList.add("d-none"); document.getElementById("autoFillBadge").classList.add("d-none"); 
-        toggleMode();
+        window.toggleMode();
     };
+
     window.calcDelay = () => {
         const prev = document.getElementById("inpTimePre").value; const reel = document.getElementById("inpTimeReel").value;
         if(prev && reel) {
@@ -1241,6 +1244,7 @@
             }
         }
     };
+
     window.checkSchedule = () => {
         const vol = document.getElementById("inpVol").value; const cie = document.getElementById("inpCie").value;
         if(vol.length >= 3) {
@@ -1249,7 +1253,7 @@
                 const b = document.getElementById("autoFillBadge"); b.classList.remove("d-none"); b.classList.add("flash-fill"); setTimeout(() => b.classList.remove("flash-fill"), 1000);
                 document.getElementById("inpRoute").value = found.route; document.getElementById("inpTimePre").value = found.time; document.getElementById("inpType").value = found.typeAc;
                 if(found.mouv === 'ARRIVEE') document.getElementById('modeArr').checked = true; else document.getElementById('modeDep').checked = true;
-                toggleMode();
+                window.toggleMode();
             } else document.getElementById("autoFillBadge").classList.add("d-none");
         }
     };
@@ -1289,7 +1293,7 @@
         if (count > 0) {
             await batch.commit();
             alert(`${count} vols générés !`);
-            filterAndPaginate();
+            window.filterAndPaginate();
         } else {
             alert("Aucun vol programmé pour la destination et les jours choisis.");
         }
@@ -1317,7 +1321,7 @@
                 const grandTotal = totalF + totalY;
                 
                 return {
-                    "Date": formatDateDisplay(f.date),
+                    "Date": window.formatDateDisplay(f.date),
                     "Compagnie": f.cie || "AH",
                     "Num Vol": f.vol,
                     "Imm": `7T-V${f.imm}`,
@@ -1420,8 +1424,9 @@
             await addDoc(scheduleCol, data);
             alert("Ajouté !");
         }
-        resetDbForm();
+        window.resetDbForm();
     };
+
     window.editSchedule = (id) => {
         const s = allSchedules.find(x => x.id === id); if(!s) return;
         document.getElementById("editDbId").value = id; document.getElementById("dbCie").value = s.cie; document.getElementById("dbVol").value = s.vol;
@@ -1432,6 +1437,7 @@
         const btn = document.getElementById("btnDbAdd"); btn.innerHTML = '<i class="fas fa-save me-1"></i>'; btn.className = "btn btn-warning btn-sm w-100 fw-bold";
         document.getElementById("btnDbCancel").classList.remove("d-none");
     };
+
     window.resetDbForm = () => {
         document.getElementById("editDbId").value = "";
         document.getElementById("dbVol").value = "";
@@ -1440,22 +1446,12 @@
         const btn = document.getElementById("btnDbAdd"); btn.innerHTML = '<i class="fas fa-plus me-1"></i>'; btn.className = "btn btn-success btn-sm w-100 fw-bold";
         document.getElementById("btnDbCancel").classList.add("d-none");
     };
+
     window.deleteSchedule = async (id) => { if(confirm("Supprimer ?")) await deleteDoc(doc(db, "schedules", id)); };
 
     window.formatTimeInput = (input) => { let val = input.value.replace(/[^0-9]/g, ''); if(val.length > 2) val = val.substring(0, 2) + 'H' + val.substring(2, 4); input.value = val; };
     window.formatDateDisplay = (dateStr) => { if(!dateStr) return ""; const [y, m, d] = dateStr.split('-'); return `${d}/${m}/${y}`; };
 
-    // Assign to window
-    window.toggleMode = toggleMode;
-    window.resetForm = resetForm;
-    window.calcDelay = calcDelay;
-    window.generateReport = generateReport;
-    window.checkSchedule = checkSchedule;
-    window.deleteFlight = deleteFlight;
-    window.editFlight = editFlight;
-    window.changePage = changePage;
-    window.clearSearch = clearSearch;
-    window.exportToExcel = exportToExcel;
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
