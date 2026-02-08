@@ -33,6 +33,46 @@
             line-height: 1.6;
         }
 
+        /* FLIGHT INFO POPUP (NEW) */
+        #flightInfoPopup {
+            position: fixed;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            z-index: 9999;
+            width: 280px;
+            display: none;
+            font-size: 0.85rem;
+            pointer-events: auto; /* Allows interaction */
+        }
+        #flightInfoPopup h6 {
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+        #flightInfoPopup .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 2px;
+        }
+        #flightInfoPopup .info-label { color: #64748b; font-weight: 600; }
+        #flightInfoPopup .info-val { font-weight: bold; color: #334155; }
+        
+        .flight-trigger {
+            cursor: pointer;
+            border-bottom: 1px dashed #999;
+        }
+        .flight-trigger:hover {
+            color: var(--primary-blue);
+            background-color: #e2e8f0;
+        }
+
         /* LOGIN */
         #loginOverlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -370,77 +410,20 @@
             }
         }
 
-        /* PRINT STYLES - FIXED MARGINS AND CENTERING */
+        /* PRINT STYLES */
         @media print { 
-            @page {
-                size: A4 landscape; /* طباعة بالعرض */
-                margin: 10mm; /* تحديد هوامش 1سم من كل الجهات للطابعة */
-            }
-            
-            body { 
-                margin: 0 !important;
-                padding: 0 !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-
+            @page { size: A4 landscape; margin: 10mm; }
+            body { margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
             .no-print { display: none !important; } 
-
             #appContainer { display: block !important; }
             .tab-content > .tab-pane { display: none !important; }
-            
-            /* إظهار قسم الإحصائيات وتوسيطه */
-            .tab-content > #content-stats {
-                display: block !important;
-                visibility: visible !important;
-                position: relative !important;
-                top: 0 !important;
-                left: 0 !important;
-                width: 95% !important; /* عرض 95% لضمان التوسيط وعدم القص */
-                margin: 0 auto !important; /* توسيط أفقي */
-            }
-
-            /* تنسيق الجدول للطباعة - تصغير وتوسيط */
-            .table {
-                width: 100% !important;
-                font-size: 9pt !important; /* تصغير الخط قليلاً */
-                border-collapse: collapse !important;
-                border: 2px solid #000 !important;
-                margin-top: 10px !important;
-            }
-            
-            .table th, .table td {
-                border: 1px solid #000 !important;
-                padding: 4px 2px !important; /* تقليل الحشو لضغط الجدول */
-                color: #000 !important;
-                vertical-align: middle !important;
-            }
-
-            .stats-header {
-                background-color: #f0f0f0 !important;
-                color: #000 !important;
-                font-weight: bold;
-                border-bottom: 2px solid #000 !important;
-            }
-
-            /* إظهار ترويسة الطباعة وتوسيطها */
-            #printHeader {
-                display: block !important;
-                width: 100% !important;
-                margin-bottom: 15px;
-                text-align: center;
-                border-bottom: 2px solid #000;
-                padding-bottom: 10px;
-            }
-
-            /* إخفاء البطاقات والظلال */
-            .form-card {
-                box-shadow: none !important;
-                border: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                width: 100% !important;
-            }
+            .tab-content > #content-stats { display: block !important; visibility: visible !important; position: relative !important; top: 0 !important; left: 0 !important; width: 95% !important; margin: 0 auto !important; }
+            .table { width: 100% !important; font-size: 9pt !important; border-collapse: collapse !important; border: 2px solid #000 !important; margin-top: 10px !important; }
+            .table th, .table td { border: 1px solid #000 !important; padding: 4px 2px !important; color: #000 !important; vertical-align: middle !important; }
+            .stats-header { background-color: #f0f0f0 !important; color: #000 !important; font-weight: bold; border-bottom: 2px solid #000 !important; }
+            #printHeader { display: block !important; width: 100% !important; margin-bottom: 15px; text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; }
+            .form-card { box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+            #flightInfoPopup { display: none !important; } /* Hide popup in print */
         }
 
         /* LOADING */
@@ -453,12 +436,13 @@
             border-top-color: #fff;
             animation: spin 0.8s linear infinite;
         }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
+
+<!-- POPUP CONTAINER -->
+<div id="flightInfoPopup"></div>
 
 <!-- LOGIN -->
     <div id="loginOverlay">
@@ -769,7 +753,7 @@
                     </div>
                 </div>
 
-                <!-- EXCEL EXPORT SECTION (UPDATED) -->
+                <!-- EXCEL EXPORT SECTION -->
                 <div class="form-card mt-4 no-print">
                     <h5 class="section-title text-success d-flex align-items-center border-bottom pb-2 mb-3">
                         <i class="fas fa-file-excel me-2"></i> EXPORTATION EXCEL (COMPLÈTE)
@@ -783,7 +767,6 @@
                             <label class="form-label">DATE FIN</label>
                             <input type="date" class="form-control form-control-sm" id="excelEndDate">
                         </div>
-                        <!-- Company Filter -->
                         <div class="col-md-2">
                             <label class="form-label">COMPAGNIE</label>
                             <select class="form-select form-select-sm" id="excelCie">
@@ -792,7 +775,6 @@
                                 <option value="SF">TASSILI (SF)</option>
                             </select>
                         </div>
-                        <!-- Movement Filter -->
                         <div class="col-md-2">
                             <label class="form-label">MOUVEMENT</label>
                             <select class="form-select form-select-sm" id="excelMouv">
@@ -836,7 +818,7 @@
                             </select>
                         </div>
                         
-                        <!-- DB DESTINATION (Updated) -->
+                        <!-- DB DESTINATION -->
                         <div class="col-md-2">
                             <label class="form-label">DESTINATION</label>
                             <input type="text" class="form-control form-control-sm text-uppercase" id="dbRoute">
@@ -929,8 +911,7 @@
              <!-- === TAB 3: STATS === -->
             <div class="tab-pane fade" id="content-stats">
                 <div class="form-card">
-                    
-                    <!-- PRINT HEADER (Visible only on print) -->
+                    <!-- PRINT HEADER -->
                     <div id="printHeader" class="d-none">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <h2 class="fw-bold m-0">ESCALE LOO</h2>
@@ -1025,7 +1006,7 @@
                 <strong>Flight Ops Manager</strong> © 2026 - Développé par <strong>Demana Abdelmadjid</strong>
             </p>
             <p class="mb-0 small text-muted">
-                Application de gestion des opérations aériennes | Version 5.3
+                Application de gestion des opérations aériennes | Version 5.4
             </p>
         </div>
     </footer>
@@ -1037,13 +1018,13 @@
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAXLSZ5OqPEOnP0DUx3w75fU2xxiVkrWcE",
-      authDomain: "koooralaghouat.firebaseapp.com",
-      projectId: "koooralaghouat",
-      storageBucket: "koooralaghouat.firebasestorage.app",
-      messagingSenderId: "84750708348",
-      appId: "1:84750708348:web:98376b204059d73a7e23f9",
-      measurementId: "G-XG5B0N8SFN"
+      apiKey: "AIzaSyCUY6pCURvolhEXVSAEKxXgkAVxit273rU",
+      authDomain: "flight-ops-manager---final-gha.firebaseapp.com",
+      projectId: "flight-ops-manager---final-gha",
+      storageBucket: "flight-ops-manager---final-gha.firebasestorage.app",
+      messagingSenderId: "613871892928",
+      appId: "1:613871892928:web:5c36f8e8f69dfb4bf23025",
+      measurementId: "G-5G3VVM0RCF"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -1059,6 +1040,10 @@
     let currentPageAH = 1;
     let currentPageSF = 1;
     const rowsPerPage = 10;
+
+    // Tooltip Vars
+    let tooltipTimeout;
+    const tooltipEl = document.getElementById('flightInfoPopup');
 
     onAuthStateChanged(auth, (user) => {
         if (user) { document.getElementById('loginOverlay').style.display = 'none'; document.getElementById('appContainer').style.display = 'flex'; document.getElementById('appContainer').style.flexDirection = 'column'; document.getElementById('appContainer').style.minHeight = '100vh'; initApp(); }
@@ -1141,7 +1126,62 @@
                 genSelect.innerHTML += `<option value="${dest}">${dest}</option>`;
             });
         });
+
+        // Tooltip logic
+        tooltipEl.addEventListener('mouseenter', () => clearTimeout(tooltipTimeout));
+        tooltipEl.addEventListener('mouseleave', () => {
+            tooltipTimeout = setTimeout(() => { tooltipEl.style.display = 'none'; }, 200);
+        });
     }
+
+    // --- TOOLTIP FUNCTIONS ---
+    window.showFlightTooltip = (event, id) => {
+        clearTimeout(tooltipTimeout);
+        const f = allFlights.find(x => x.id === id);
+        if (!f) return;
+
+        const totalPax = (parseInt(f.paxFcAd)||0) + (parseInt(f.paxFcChd)||0) + (parseInt(f.paxYcAd)||0) + (parseInt(f.paxYcChd)||0);
+        const delayTxt = f.delayStr ? `<span class="text-danger fw-bold">${f.delayStr}</span>` : '<span class="text-success">NÉANT</span>';
+        
+        let content = `
+            <div class="d-flex justify-content-between align-items-center">
+                <h6>${f.cie} ${f.vol} - ${f.route}</h6>
+                <button class="btn btn-xs btn-outline-primary py-0" onclick="copyFlightSummary('${id}')" title="Copier"><i class="fas fa-copy"></i></button>
+            </div>
+            <div class="info-row"><span class="info-label">DATE:</span> <span class="info-val">${formatDateDisplay(f.date)}</span></div>
+            <div class="info-row"><span class="info-label">IMM / TYPE:</span> <span class="info-val">7T-V${f.imm} (${f.typeAc})</span></div>
+            <div class="info-row"><span class="info-label">HORAIRE:</span> <span class="info-val">${f.timePre} (Prev) / ${f.timeReel || '--'} (Reel)</span></div>
+            <div class="info-row"><span class="info-label">RETARD:</span> <span class="info-val">${delayTxt}</span></div>
+            <div class="info-row"><span class="info-label">PAX TOTAL:</span> <span class="info-val">${totalPax}</span></div>
+            <div class="info-row"><span class="info-label">BAGAGES:</span> <span class="info-val">${f.bag} KG</span></div>
+            <div class="info-row"><span class="info-label">FRET / POSTE:</span> <span class="info-val">${f.fret} / ${f.mail} KG</span></div>
+            <div class="info-row"><span class="info-label">EXCÉDENT:</span> <span class="info-val text-success">${f.excedent} DA</span></div>
+            <div class="mt-2 text-muted small fst-italic border-top pt-1">${f.extra || 'Aucune observation.'}</div>
+        `;
+
+        tooltipEl.innerHTML = content;
+        tooltipEl.style.display = 'block';
+        
+        // Positioning
+        const rect = event.target.getBoundingClientRect();
+        tooltipEl.style.top = (rect.bottom + window.scrollY + 5) + 'px';
+        tooltipEl.style.left = (rect.left + window.scrollX) + 'px';
+    };
+
+    window.hideFlightTooltip = () => {
+        tooltipTimeout = setTimeout(() => { tooltipEl.style.display = 'none'; }, 300); // 300ms delay to allow entry
+    };
+
+    window.copyFlightSummary = (id) => {
+        const f = allFlights.find(x => x.id === id);
+        if(!f) return;
+        const totalPax = (parseInt(f.paxFcAd)||0) + (parseInt(f.paxFcChd)||0) + (parseInt(f.paxYcAd)||0) + (parseInt(f.paxYcChd)||0);
+        const text = `VOL: ${f.cie}${f.vol} DATE: ${formatDateDisplay(f.date)} ROUTE: ${f.route} IMM: 7T-V${f.imm} PAX: ${totalPax} BAG: ${f.bag}KG RETARD: ${f.delayStr || 'NON'}`;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Résumé copié !");
+            tooltipEl.style.display = 'none';
+        });
+    };
 
     // --- PAGINATION & FILTER LOGIC ---
     window.filterAndPaginate = () => {
@@ -1198,14 +1238,20 @@
         filterAndPaginate();
     };
 
-    // --- RENDER ROW ---
+    // --- RENDER ROW (UPDATED WITH TOOLTIP) ---
     function renderRow(f, targetBody) {
         const fmtDate = formatDateDisplay(f.date);
         const tr = document.createElement("tr");
+        
+        // Tooltip triggers added to flight number cell
+        const flightNumHtml = `<span class="flight-trigger fw-bold" 
+            onmouseenter="showFlightTooltip(event, '${f.id}')" 
+            onmouseleave="hideFlightTooltip()">${f.vol}</span>`;
+
         if (f.isCanceled) {
             tr.classList.add('table-danger');
             const typeLabel = f.type === 'ARRIVEE' ? 'ARR' : 'DÉP';
-            tr.innerHTML = `<td>${fmtDate}</td><td><span class="badge bg-dark" style="font-size:0.6rem">${typeLabel}</span> <b>${f.vol}</b></td><td>7T-V${f.imm} <div class="text-muted small">(${f.typeAc || '?'})</div></td><td class="text-start ps-4"><strong>${f.route}</strong></td><td colspan="2" class="text-center fw-bold">--- VOL ANNULÉ ---</td><td><button class="btn btn-sm btn-link text-secondary p-0 me-2" onclick="window.editFlight('${f.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-link text-danger p-0" onclick="window.deleteFlight('${f.id}')"><i class="fas fa-trash"></i></button></td>`;
+            tr.innerHTML = `<td>${fmtDate}</td><td><span class="badge bg-dark" style="font-size:0.6rem">${typeLabel}</span> ${flightNumHtml}</td><td>7T-V${f.imm} <div class="text-muted small">(${f.typeAc || '?'})</div></td><td class="text-start ps-4"><strong>${f.route}</strong></td><td colspan="2" class="text-center fw-bold">--- VOL ANNULÉ ---</td><td><button class="btn btn-sm btn-link text-secondary p-0 me-2" onclick="window.editFlight('${f.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-link text-danger p-0" onclick="window.deleteFlight('${f.id}')"><i class="fas fa-trash"></i></button></td>`;
         } else {
             const badgeClass = f.type === 'ARRIVEE' ? 'bg-primary' : 'bg-danger';
             const typeLabel = f.type === 'ARRIVEE' ? 'ARR' : 'DÉP';
@@ -1217,7 +1263,8 @@
             const textY = inY > 0 ? `Y: <b>${seatsY}</b>+${inY}INF` : `Y: <b>${seatsY}</b>`;
             let timeDisplay = fmtTime; if(f.delayStr) timeDisplay += `<br><span class="badge bg-danger" style="font-size:0.6rem">DL: ${f.delayStr}</span>`;
             let logDisplay = `${f.bag || 0} Kg`; if(f.excedent > 0) logDisplay += `<br><span class="text-success fw-bold small">${f.excedent} DA</span>`;
-            tr.innerHTML = `<td>${fmtDate}</td><td><span class="badge ${badgeClass}" style="font-size:0.6rem">${typeLabel}</span> <b>${f.vol}</b></td><td>7T-V${f.imm} <div class="text-muted small">(${f.typeAc || '?'})</div></td><td class="text-start ps-4"><strong>${f.route}</strong><br><span class="pax-badge bg-primary text-white">${textF}</span><span class="pax-badge bg-secondary text-white">${textY}</span></td><td class="fw-bold">${timeDisplay}</td><td>${logDisplay}</td><td><button class="btn btn-sm btn-link text-secondary p-0 me-2" onclick="window.editFlight('${f.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-link text-danger p-0" onclick="window.deleteFlight('${f.id}')"><i class="fas fa-trash"></i></button></td>`;
+            
+            tr.innerHTML = `<td>${fmtDate}</td><td><span class="badge ${badgeClass}" style="font-size:0.6rem">${typeLabel}</span> ${flightNumHtml}</td><td>7T-V${f.imm} <div class="text-muted small">(${f.typeAc || '?'})</div></td><td class="text-start ps-4"><strong>${f.route}</strong><br><span class="pax-badge bg-primary text-white">${textF}</span><span class="pax-badge bg-secondary text-white">${textY}</span></td><td class="fw-bold">${timeDisplay}</td><td>${logDisplay}</td><td><button class="btn btn-sm btn-link text-secondary p-0 me-2" onclick="window.editFlight('${f.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-link text-danger p-0" onclick="window.deleteFlight('${f.id}')"><i class="fas fa-trash"></i></button></td>`;
         }
         targetBody.appendChild(tr);
     }
@@ -1438,7 +1485,7 @@
         }
     };
 
-    // Stats logic (UPDATED FOR PRINTING)
+    // Stats logic
     window.generateReport = () => {
         const fromDateStr = document.getElementById("filterFrom").value;
         const toDateStr = document.getElementById("filterTo").value;
@@ -1481,7 +1528,6 @@
         
         for (const [dest, d] of Object.entries(groups)) {
             tOffre += d.offre; tF += d.paxF; tY += d.paxY; tB += d.bag; tC += d.fret; tM += d.mail; tExc += d.exc; tCount += d.count;
-            // Rows for Print: Clean HTML, no colors relying on CSS for border
             document.getElementById("statsBody").innerHTML += `
                 <tr>
                     <td>${d.offre}</td>
@@ -1567,6 +1613,9 @@
     window.changePage = changePage;
     window.clearSearch = clearSearch;
     window.exportToExcel = exportToExcel;
+    window.showFlightTooltip = showFlightTooltip;
+    window.hideFlightTooltip = hideFlightTooltip;
+    window.copyFlightSummary = copyFlightSummary;
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
