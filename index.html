@@ -1075,7 +1075,7 @@ function quick(){
  function tn(k,l){return '<div class="f"><label>'+l+'</label><div class="nw2"><input type="text" inputmode="numeric" data-k="'+k+'" autocomplete="off"><button type="button" class="btn3" data-now="'+k+'">Maintenant</button></div></div>'}
  function b(id,l){return '<div class="f"><label>'+l+'</label><input type="text" inputmode="decimal" data-bx="'+id+'" autocomplete="off"></div>'}
  var h='<div class="qk"><div class="qh"><h2>Saisie rapide</h2><div class="prog"><i><b id="qBar"></b></i><span id="qTxt">0/0</span></div></div>';
- h+='<div class="st">1 · Vol</div><div class="g">'+t('vol','N° de vol (ex. 6071)')+t('date','Date')+t('avion','Avion')+'</div>';
+ h+='<div class="st">1 · Vol</div><div class="g">'+t('vol','N° de vol (ex. 6071)')+t('date','Date')+t('avion','Avion (matricule)')+'<div class="f"><label>Version</label><select data-bx="u_f_vers"></select></div>'+b('u_b_mbase','M.BASE kg')+'</div><div class="row"><span class="chip late" id="qAv" hidden></span></div>';
  h+='<div class="row"><button type="button" class="btn3" data-act="remember">Mémoriser ce vol</button><span class="chip" id="qFl">Saisissez un numéro : provenance, destination, ETD et ETA se remplissent si le vol est mémorisé.</span></div>';
  h+='<div class="g" style="margin-top:12px">'+t('prov','Provenance')+t('dest','Destination')+t('etd','ETD')+t('eta','ETA')+'</div>';
  h+='<div class="st">2 · Charge</div><div class="g">'+b('p_adt','ADT')+b('p_chd','CHD')+b('p_inf','INF')+b('p_bag','BAG kg')+b('u_b_cgo','CGO kg')+b('u_b_mail','MAIL kg')+'</div>';
@@ -1088,7 +1088,9 @@ function quick(){
  return h+'<datalist id="dl_flights"></datalist><datalist id="dl_fleet"></datalist></div>';
 }
 function flightList(){var d=$('dl_flights');if(d)d.innerHTML=Object.keys(FL).map(function(k){return '<option value="AH'+k+'">'+(FL[k].prov||'')+' → '+(FL[k].dest||'')+'</option>'}).join('')}
-function fleetList(){try{var P=(window.Store&&Store.getFleet)?Store.getFleet():Promise.resolve([]);P.then(function(l){var d=$('dl_fleet');if(d)d.innerHTML=(l||[]).map(function(a){return '<option value="'+a.reg+'">'+(a.version||'')+'</option>'}).join('')})}catch(e){}}
+var FLT=[];
+function fleetList(){try{var P=(window.Store&&Store.getFleet)?Store.getFleet():Promise.resolve([]);P.then(function(l){FLT=l||[];var d=$('dl_fleet');if(d)d.innerHTML=FLT.map(function(a){return '<option value="'+a.reg+'">'+[a.version,a.mbase?a.mbase+' kg':''].filter(Boolean).join(' · ')+'</option>'}).join('')})}catch(e){}}
+if(window.Store&&Store.onChange)Store.onChange(fleetList);
 function qProg(){
  var K=['vol','avion','prov','dest','etd','eta','ate','atd','ata','blkin','blkoff'],B=['p_adt','p_chd','p_bag'],n=0,tot=K.length+B.length;
  K.forEach(function(k){var v=val(k);if(v&&!/^\/+$/.test(v))n++});
@@ -1105,6 +1107,7 @@ function qPax(){
  set('pxp1',v===''?'/':v);
 }
 function qAuto(){
+ var av=$('qAv');if(av){var rg=String(SH.avion||'').trim().toUpperCase();if(rg&&FLT.length&&!FLT.some(function(x){return String(x.reg).toUpperCase()===rg})){av.textContent='Avion absent de la flotte : ajoutez-le dans l’admin.';av.hidden=false}else av.hidden=true}
  var a=toMin(SH.etd),d=toMin(SH.atd),c=$('qDelay');
  if(a===null||d===null){if(c){c.textContent='Retard : –';c.className='chip'}return}
  var x=d-a;if(x<-720)x+=1440;
@@ -1133,7 +1136,7 @@ function quickEvents(root){
 /* ---------- Saisie globale : une seule liste pour toutes les fiches ---------- */
 function buildMaster(){
  var root=$('mst');if(!root)return;
- function t(k,l,c,x){var cls=(c||'');return '<div class="f '+(x||'')+'"><label>'+l+'</label><input type="text" data-k="'+k+'" autocomplete="off"'+(UP[k]?' style="text-transform:uppercase"':'')+(k==='dest'?' list="dl_dest"':'')+'></div>'}
+ function t(k,l,c,x){var cls=(c||'');return '<div class="f '+(x||'')+'"><label>'+l+'</label><input type="text" data-k="'+k+'" autocomplete="off"'+(UP[k]?' style="text-transform:uppercase"':'')+(k==='dest'?' list="dl_dest"':k==='avion'?' list="dl_fleet"':'')+'></div>'}
  function ta(k,l,x){return '<div class="f '+(x||'wf')+'"><label>'+l+'</label><textarea data-k="'+k+'" spellcheck="false"></textarea></div>'}
  function bx(id,l,sel){return '<div class="f"><label>'+l+'</label>'+(sel?'<select data-bx="'+id+'"></select>':'<input type="text" inputmode="decimal" data-bx="'+id+'" autocomplete="off">')+'</div>'}
  function sl(k,l,opts,x){return '<div class="f '+(x||'')+'"><label>'+l+'</label><select data-k="'+k+'">'+opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></div>'}
