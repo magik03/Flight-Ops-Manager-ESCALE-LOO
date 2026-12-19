@@ -1,0 +1,114 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administration</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceff3;--surface:#fff;--ink:#0e1a2b;--mute:#5a6678;--line:#d5dbe4;--accent:#c8102e;--accent-ink:#fff;--ok:#1f7a5a;--field:#f5f7fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--surface:#131d30;--ink:#e7ecf5;--mute:#93a0b6;--line:#26324a;--accent:#ff4d62;--accent-ink:#1a0509;--ok:#4cc9a0;--field:#0e1627;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.top{background:var(--surface);border-bottom:1px solid var(--line);border-top:4px solid var(--accent);padding:12px 16px}
+.top-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font:700 26px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}.sp{flex:1}
+.lnk{font:600 13px inherit;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:8px}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+h2{margin:0 0 4px;font:700 19px/1.1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.sub{margin:0 0 12px;color:var(--mute);font-size:13px}
+.tbl{display:grid;gap:8px;align-items:center}
+.tr{display:grid;gap:8px;align-items:center}
+.fl .tr{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 36px}
+.ds .tr{grid-template-columns:minmax(0,1fr) minmax(0,2fr) 36px}
+.th{font:600 11.5px inherit;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+input{width:100%;font:500 15px "IBM Plex Mono",ui-monospace,monospace;padding:8px 10px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:8px;min-width:0}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.x{font:700 16px inherit;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:8px;height:36px;cursor:pointer}.x:hover{color:var(--accent)}
+.bar{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.btn{font:600 14px inherit;background:var(--accent);color:var(--accent-ink);border:0;border-radius:9px;padding:10px 16px;cursor:pointer}
+.btn2{font:600 14px inherit;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer}
+.msg{color:var(--ok);font-size:13px;font-weight:600}
+.warn{background:var(--field);border-left:3px solid var(--accent);padding:9px 12px;border-radius:8px;font-size:13px}
+</style></head><body>
+<header class="top"><div class="top-in"><div class="brand">Administration</div><span class="sp"></span><a class="lnk" href="index.html">← Bulletin</a></div></header>
+<main>
+ <p class="warn" id="modeNote"></p>
+ <section class="card" id="loginBox" hidden><h2>Connexion administrateur</h2><p class="sub">Seul l’administrateur peut modifier les avions et les destinations.</p>
+  <form id="loginForm" style="display:grid;gap:10px;max-width:360px"><input id="lg_mail" type="email" placeholder="E-mail" autocomplete="username" required><input id="lg_pass" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn" type="submit">Se connecter</button><span class="msg" id="lgErr" style="color:var(--accent)"></span></form></section>
+ <div id="editBox" hidden><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="sub" id="who" style="margin:0"></span><button class="btn2" id="outBtn" type="button">Se déconnecter</button></div><div style="display:flex;flex-direction:column;gap:18px">
+ <section class="card fl"><h2>Avions</h2><p class="sub">Immatriculation, M.BASE (kg) et version appliqués automatiquement dans le bulletin.</p>
+  <div class="tr th"><span>Avion</span><span>M.BASE (kg)</span><span>Version</span><span></span></div><div class="tbl" id="fl"></div>
+  <div class="bar"><button class="btn2" id="addF">+ Ajouter un avion</button><button class="btn" id="saveF">Enregistrer les avions</button><span class="msg" id="mF"></span></div></section>
+ <section class="card ds"><h2>Destinations</h2><p class="sub">Code (suggestions dans le champ Destination) et nom de la ville.</p>
+  <div class="tr th"><span>Code</span><span>Nom</span><span></span></div><div class="tbl" id="ds"></div>
+  <div class="bar"><button class="btn2" id="addD">+ Ajouter une destination</button><button class="btn" id="saveD">Enregistrer les destinations</button><span class="msg" id="mD"></span></div></section>
+</div></div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script><script>
+/* Couche de données : Firebase (Firestore + Auth) avec repli sur le stockage local si Firebase est injoignable. */
+var Store=(function(){
+  var CFG={apiKey:"AIzaSyCjqclcYnZulqwEuS5m5--sSrtyFKUjefU",authDomain:"loozwf.firebaseapp.com",projectId:"loozwf",storageBucket:"loozwf.firebasestorage.app",messagingSenderId:"1006231032800",appId:"1:1006231032800:web:591a81c58559962f459185"};
+  var KF='bulletin-fleet-v1',KD='bulletin-dests-v1';
+  var DF=[['7TVUS',22800],['7TVUR',22800],['7TVUJ',22800],['7TVUK',22800],['7TVUQ',22800],['7TVUO',22800],['7TVUL',22800],['7TVUI',22800],['7TVVR',22800],['7TVUM',22800],['7TVUA',23000],['7TVUT',23000],['7TVUW',23000],['7TVUV',23000]].map(function(a){return{reg:a[0],mbase:a[1],version:'Y66'}});
+  var DD=[{code:'ALG',name:'Alger'}];
+  function rd(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');if(v&&v.length)return v}catch(e){}return d}
+  function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  var subs=[],fb=null,db=null,au=null;
+  try{if(window.firebase){fb=firebase.initializeApp(CFG);db=firebase.firestore();au=firebase.auth()}}catch(e){fb=null}
+  function fire(){subs.forEach(function(f){try{f()}catch(e){}})}
+  function readCol(name,key,def,field){
+    if(!db)return Promise.resolve({list:rd(key,def),src:'local'});
+    return db.collection(name).get().then(function(s){
+      var l=[];s.forEach(function(d){l.push(d.data())});
+      l.sort(function(a,b){return(a.ord||0)-(b.ord||0)});
+      if(l.length){wr(key,l);return{list:l,src:'online'}}
+      return{list:def,src:'empty'};
+    }).catch(function(){return{list:rd(key,def),src:'local'}});
+  }
+  function writeCol(name,key,list,idf){
+    if(!db){wr(key,list);fire();return Promise.resolve()}
+    var col=db.collection(name);
+    return col.get().then(function(s){
+      var b=db.batch(),keep={};
+      list.forEach(function(it,i){var id=it[idf];keep[id]=1;var o={};for(var k in it)o[k]=it[k];o.ord=i;b.set(col.doc(id),o)});
+      s.forEach(function(d){if(!keep[d.id])b.delete(d.ref)});
+      return b.commit();
+    }).then(function(){wr(key,list)});
+  }
+  var api={
+    mode:db?'online':'local',
+    getFleet:function(){return readCol('aircraft',KF,DF).then(function(r){return r.list})},
+    getDests:function(){return readCol('destinations',KD,DD).then(function(r){return r.list})},
+    saveFleet:function(l){return writeCol('aircraft',KF,l,'reg')},
+    saveDests:function(l){return writeCol('destinations',KD,l,'code')},
+    onChange:function(f){subs.push(f)},
+    /* authentification administrateur */
+    hasAuth:!!au,
+    onAuth:function(f){if(au)au.onAuthStateChanged(function(u){f(u)});else f(null)},
+    login:function(e,p){return au.signInWithEmailAndPassword(e,p)},
+    logout:function(){return au.signOut()}
+  };
+  if(db){var first={a:true,d:true};
+    db.collection('aircraft').onSnapshot(function(){if(first.a){first.a=false;return}fire()},function(){});
+    db.collection('destinations').onSnapshot(function(){if(first.d){first.d=false;return}fire()},function(){});}
+  window.addEventListener('storage',function(e){if(e.key===KF||e.key===KD)fire()});
+  return api;
+})();
+
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  $('modeNote').textContent=Store.mode==='local'?'Base en ligne injoignable : mode local (modifications visibles sur cet appareil seulement).':'Base de données en ligne : les modifications sont partagées avec tous les utilisateurs.';
+  function load(){Store.getFleet().then(function(l){fill($('fl'),l,FC,['7TVUX','22800','Y66'])});Store.getDests().then(function(l){fill($('ds'),l,DC,['ALG','Alger'])})}
+  Store.onAuth(function(u){var on=!Store.hasAuth||!!u;$('loginBox').hidden=on;$('editBox').hidden=!on;if(u)$('who').textContent='Connecté : '+u.email;if(on)load()});
+  $('loginForm').onsubmit=function(e){e.preventDefault();$('lgErr').textContent='';Store.login($('lg_mail').value.trim(),$('lg_pass').value).catch(function(){$('lgErr').textContent='E-mail ou mot de passe incorrect.'})};
+  $('outBtn').onclick=function(){Store.logout()};
+  function row(cols,vals,ph){var r=document.createElement('div');r.className='tr';cols.forEach(function(c,i){var e=document.createElement('input');e.value=vals[i]===undefined?'':vals[i];e.placeholder=ph[i]||'';e.setAttribute('aria-label',c);if(c==='mbase')e.inputMode='decimal';r.appendChild(e)});
+    var x=document.createElement('button');x.className='x';x.textContent='×';x.title='Supprimer';x.type='button';x.onclick=function(){r.remove()};r.appendChild(x);return r}
+  function fill(box,list,cols,ph){box.innerHTML='';list.forEach(function(it){box.appendChild(row(cols,cols.map(function(c){return it[c]}),ph))})}
+  function read(box){return[].map.call(box.children,function(r){return[].map.call(r.querySelectorAll('input'),function(i){return i.value.trim()})})}
+  var FC=['reg','mbase','version'],DC=['code','name'];
+  function err(id,x){var e=$(id);e.textContent='Échec ('+((x&&x.code)||'erreur')+') : '+(x&&x.code==='permission-denied'?'l’e-mail connecté n’est pas autorisé par les règles Firestore.':((x&&x.message)||'hors ligne ?'));e.style.color='var(--accent)';setTimeout(function(){e.textContent='';e.style.color=''},12000)}
+  function flash(id){var e=$(id);e.textContent='Enregistré ✓';setTimeout(function(){e.textContent=''},2500)}
+  $('addF').onclick=function(){$('fl').appendChild(row(FC,['','','Y66'],['7TVUX','22800','Y66']))};
+  $('addD').onclick=function(){$('ds').appendChild(row(DC,['',''],['ALG','Alger']))};
+  $('saveF').onclick=function(){var l=read($('fl')).filter(function(r){return r[0]}).map(function(r){return{reg:r[0].toUpperCase(),mbase:parseFloat(r[1].replace(',','.'))||0,version:r[2]}});Store.saveFleet(l).then(function(){flash('mF')}).catch(function(x){err('mF',x)})};
+  $('saveD').onclick=function(){var l=read($('ds')).filter(function(r){return r[0]}).map(function(r){return{code:r[0].toUpperCase(),name:r[1]}});Store.saveDests(l).then(function(){flash('mD')}).catch(function(x){err('mD',x)})};
+})();
+</script></body></html>
