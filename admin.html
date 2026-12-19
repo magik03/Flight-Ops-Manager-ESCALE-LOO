@@ -94,7 +94,7 @@ var Store=(function(){
 
 (function(){
   var $=function(i){return document.getElementById(i)};
-  $('modeNote').textContent=Store.mode==='local'?'Base en ligne injoignable : mode local (modifications visibles sur cet appareil seulement).':'Base de données en ligne : les modifications sont partagées avec tous les utilisateurs.';
+  $('modeNote').textContent=Store.mode==='local'?'Base en ligne injoignable : mode local (modifications visibles sur cet appareil seulement).':'Base de données en ligne : les modifications sont partagées avec tous les utilisateurs2027.';
   function load(){Store.getFleet().then(function(l){fill($('fl'),l,FC,['7TVUX','22800','Y66'])});Store.getDests().then(function(l){fill($('ds'),l,DC,['ALG','Alger'])})}
   Store.onAuth(function(u){var on=!Store.hasAuth||!!u;$('loginBox').hidden=on;$('editBox').hidden=!on;if(u)$('who').textContent='Connecté : '+u.email;if(on)load()});
   $('loginForm').onsubmit=function(e){e.preventDefault();$('lgErr').textContent='';Store.login($('lg_mail').value.trim(),$('lg_pass').value).catch(function(){$('lgErr').textContent='E-mail ou mot de passe incorrect.'})};
